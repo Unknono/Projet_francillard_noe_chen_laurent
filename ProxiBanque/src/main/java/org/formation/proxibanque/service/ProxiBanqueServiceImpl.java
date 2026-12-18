@@ -7,17 +7,15 @@ import org.formation.proxibanque.dto.ClientUpdateDto;
 import org.formation.proxibanque.entity.Client;
 import org.formation.proxibanque.exception.ClientNotFoundException;
 import org.formation.proxibanque.mapper.ClientMapper;
-import org.formation.proxibanque.repository.ProxiBanqueRepository;
+import org.formation.proxibanque.repository.ClientRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
 public class ProxiBanqueServiceImpl implements ProxiBanqueService {
 
-    private final ProxiBanqueRepository repository;
+    private final ClientRepository repository;
     private final ClientMapper mapper;
 
     @Override
