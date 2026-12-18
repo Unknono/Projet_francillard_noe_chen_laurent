@@ -9,19 +9,12 @@ import org.formation.proxibanque.service.ProxiBanqueService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
 @RequestMapping("clients")
 @RequiredArgsConstructor
 public class ProxiBanqueController {
 
     private final ProxiBanqueService service;
-
-    @GetMapping
-    List<ClientDto> getClients() {
-        return service.allClients();
-    }
 
     @GetMapping("{id}")
     ClientDto getClient(@PathVariable Long id) {

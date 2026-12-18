@@ -22,12 +22,6 @@ public class ProxiBanqueServiceImpl implements ProxiBanqueService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<ClientDto> allClients() {
-        return repository.findAll().stream().map(mapper::toDto).toList();
-    }
-
-    @Override
-    @Transactional(readOnly = true)
     public ClientDto getClient(Long id) {
         return mapper.toDto(findOrThrow(id));
     }
