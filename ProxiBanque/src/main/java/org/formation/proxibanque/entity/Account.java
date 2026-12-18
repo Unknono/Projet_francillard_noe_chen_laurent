@@ -15,7 +15,7 @@ public class Account {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     @NotBlank(message = "Client cannot be null.")
-    @ManyToOne
+    @OneToOne // we only implemented current accounts
     private Client client;
     @PositiveOrZero(message = "Balance must be superior or equal to zero.")
     private Integer balance;
