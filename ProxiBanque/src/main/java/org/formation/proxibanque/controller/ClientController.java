@@ -5,16 +5,16 @@ import lombok.RequiredArgsConstructor;
 import org.formation.proxibanque.dto.ClientCreateDto;
 import org.formation.proxibanque.dto.ClientDto;
 import org.formation.proxibanque.dto.ClientUpdateDto;
-import org.formation.proxibanque.service.ProxiBanqueService;
+import org.formation.proxibanque.service.ClientService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("clients")
 @RequiredArgsConstructor
-public class ProxiBanqueController {
+public class ClientController {
 
-    private final ProxiBanqueService service;
+    private final ClientService service;
 
     @GetMapping("{id}")
     ClientDto getClient(@PathVariable Long id) {

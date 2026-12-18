@@ -1,6 +1,7 @@
 package org.formation.proxibanque.controller;
 
 import org.formation.proxibanque.exception.ClientNotFoundException;
+import org.formation.proxibanque.exception.DuplicateClientException;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -17,6 +18,12 @@ public class ControllerExceptionHandler {
     @ResponseStatus(HttpStatus.NOT_FOUND)
     @ExceptionHandler(ClientNotFoundException.class)
     Map<String, String> handleNotFound(ClientNotFoundException e) {
+        return Map.of("error", e.getMessage());
+    }
+
+    @ResponseStatus(HttpStatus.CONFLICT)
+    @ExceptionHandler(DuplicateClientException.class)
+    Map<String, String> handleConflict(DuplicateClientException e) {
         return Map.of("error", e.getMessage());
     }
 

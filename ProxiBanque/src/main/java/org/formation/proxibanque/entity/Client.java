@@ -1,15 +1,18 @@
 package org.formation.proxibanque.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
 import lombok.Data;
-import lombok.NoArgsConstructor;
 
 @Entity
+@Table(
+        name = "client",
+        uniqueConstraints = @UniqueConstraint(
+                name = "uk_client_identity",
+                columnNames = {"last_name", "first_name", "address", "post_code", "city", "phone"}
+        )
+)
 @Data
 public class Client {
     @Id
